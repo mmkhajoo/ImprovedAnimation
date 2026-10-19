@@ -4,6 +4,7 @@
   "displayName": "Improved Animations",
   "description": "Simple, Easy to Setup Animation System with more Control. Working with Animation Clips in your Code rather than animator and strings",
   "unity": "2022.3",
+  "unityRelease": "50f1",
   "author": {
     "name": "mmkhajoo"
   }
