@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Dev.AnimationSystem
+namespace Dev.AnimationSystem.Models
 {
     [Serializable]
     public class AnimationClipData

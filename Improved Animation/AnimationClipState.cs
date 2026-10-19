@@ -29,17 +29,40 @@ namespace Dev.AnimationSystem
             
             _countdownTimer = new CountdownTimer((float)_length);
             _countdownTimer.OnEnd += OnTimerEnd;
-            _countdownTimer.Start();
         }
 
-        public void SetTime(double normalizedStartTime)
+        public float GetNormalizedTime()
         {
+            return 1f - _countdownTimer.Progress;
+        }
+
+        internal void SetTime(double normalizedStartTime)
+        {
+            UpdateLength();
+            
             var updateTime = (1 - normalizedStartTime) * _length;
 
             _animationClipPlayable.SetTime(normalizedStartTime * _length);
+            
             _countdownTimer.Reset((float)updateTime);
 
             Debug.Log($"Set Time =  Clip Name : {Clip.name} \n Normalized Time : {normalizedStartTime} Start Time : {_animationClipPlayable.GetTime()} Intended Start Time : {normalizedStartTime * _length}");
+        }
+
+        internal void Update()
+        {
+            _length = Clip.length * (1f / _animationClipPlayable.GetSpeed());
+            _countdownTimer.Reset((float)_length);
+        }
+
+        internal void Start()
+        {
+            _countdownTimer.Start();
+        }
+
+        private void UpdateLength()
+        {
+            _length = Clip.length * (1f / _animationClipPlayable.GetSpeed());
         }
 
         private void OnTimerEnd()
